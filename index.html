@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="matrix" id="matrix"></div>
+    <div id="result"></div>
+    <script>
+        let a = 5;
+
+
+        let mat = document.getElementById("matrix");
+        let rslt = document.getElementById("result");
+        let count = 1;
+
+        for (let i = 0; i < 3; i++) {
+            for (j = 0; j < 3; j++) {
+                let cell = document.createElement("div");
+                cell.className = "cell";
+                cell.textContent = count;
+                cell.onclick = function () {
+                    let r = parseInt(cell.textContent);
+                    if (cell == a) {
+                        rslt.textContent =
+                            console.log("match found");
+                        cell.style.backgroundColor = "green";
+                    }
+                    else
+                        console.log("match not found");
+                    cell.style.backgroundColor = "red";
+                }
+                mat.appendChild(cell);
+                count++;
+            }
+        }
+
+    </script>
+
+</html>
